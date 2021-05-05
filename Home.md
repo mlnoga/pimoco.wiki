@@ -2,6 +2,8 @@
 
 Telescope mount and focuser control with a Raspberry Pi 
 
+![Stripboard with crystal oscillator and voltage regulator - top view](./wiki/images/stripboard-osc-regulator-top.jpg)
+
 
 ## Motivation
 
@@ -15,7 +17,7 @@ This is
 * manageable (no separate device firmware, only Indi drivers which Linux package managers can update)    
 
 
-## Table of content
+## Table of contents
 
 * [Hardware](./Hardware)
 * [Software](./Software)
