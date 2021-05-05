@@ -2,12 +2,12 @@
 
 ## License
 
-These hardware designs are licensed under [CERN Open Hardware License Version 2 - Strongly Reciprocal](./License.md)
+These hardware designs are licensed under [CERN Open Hardware License Version 2 - Strongly Reciprocal](./License)
 
 
 ## Latest version
 
-The latest pimoco hardware is a stripboard with three Trinamic TMC5160 breakout boards, a 10 MHz crystal oscillator and a LM2576-based 5V/3A voltage regulator to feed the Raspberry Pi via GPIO pins.
+The latest pimoco hardware is a stripboard with three Trinamic TMC5160 breakout boards, a 10 MHz crystal oscillator and a LM2576-based 5V/3A voltage regulator to feed the Raspberry Pi via GPIO pins. It is designed to fit atop a Raspberry Pi 4 with an additional riser header to clear the heatsinks below.
 
 ![Stripboard with crystal oscillator and voltage regulator - top view](./images/stripboard-osc-regulator-top.jpg)
 
@@ -34,10 +34,11 @@ The latest pimoco hardware is a stripboard with three Trinamic TMC5160 breakout 
 |                |              | Capacitor 1000 uf 50V               |            1 |
 |                |              | Inductivity 100 uh 3A               |            1 |
 |                |              | Schottky diode 1N 5822              |            1 |
+|                |              | Raspberry Pi GPIO header riser      |            1 |
 |                |              | Stripboard                          |            1 |
 |                |              | GY-GPS6Mv2 Neo6M GPS breakout board | (optional) 1 |
 
-I started buying them on Digikey, and have added items from local suppliers and my drawers. Creating one BOM which you can one-click order from a vendor is on my list.
+I sourced the initial items from Digikey because they had availability. Since then, I have added additional items from my drawers and local suppliers. Creating one BOM which you can one-click order from a vendor is on my list.
 
 pimoco is designed to work with a Raspberry Pi 4. Get the 8 GB model just in case you want to run live stacking later.
 
@@ -89,9 +90,9 @@ Build the 5V/3A regulator circuit as per p.1 of the [LM2576-5.0 datasheet](https
 
 First stripboard, still using Raspberry Pi GPCLK0 for stepper controller clock
 
-![First stripboard](hardware/first-stripboard.jpg)
+![First stripboard](./images/first-stripboard.jpg)
 
 
 First breadboard
 
-![First breadboard](hardware/first-breadboard.jpg)
+![First breadboard](./images/first-breadboard.jpg)
