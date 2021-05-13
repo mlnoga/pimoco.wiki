@@ -9,12 +9,12 @@ pimoco software is made available under [GNU General Public License v3](https://
 
 Pimoco was developed and tested on a Raspberry Pi 4 running 32-bit Raspberry Pi OS. Here's how to get started.
 
-Edit the boot configuration with `sudo nano /boot/config.txt` and add the following lines at the end:
+Edit the boot configuration with `sudo nano /boot/config.txt`. Make sure SPI is enabled, SPI3 is enabled and I2C is disabled (due to pin conflicts with SPI3):
 
 ```
-# Enable three SPI channels on SPI1 with standard pins for the
-# pimoco telescope mount and focuser controller
-dtoverlay=spi1-3cs
+dtparam=spi=on      # Activate SPI0 with client select lines 0,1
+dtparam=i2c_arm=off # Deactivate due to pin conflicts with SPI3
+dtoverlay=spi3-2cs  # Activate SPI3 with client select lines 0,1
 ```
 
 Install the Indi driver development environment and Nova library with `sudo apt-get install libindi-dev libnova-dev`.
