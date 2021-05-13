@@ -54,7 +54,7 @@ pimoco is designed to work with a Raspberry Pi 4. Get the 8 GB model just in cas
 | N.c.                                    | Ground              |     9| 10| GPIO 15 Uart0 RX    | GPX Tx                                 |
 | N.c.                                    | GPIO 17 SPI1 CE1    |    11| 12| GPIO 18 SPI1 CE0    |                                        |
 | TMC5160 device 0 DIAG0                  | GPIO 27             |    13| 14| Ground              | N.c.                                   |
-| TMC5160 device 1 DIAG0                  | GPIO 22             |    15| 16| GPIO 23             |                                        |
+| TMC5160 device 1 DIAG0                  | GPIO 22             |    15| 16| GPIO 23             | TMC5160 device 2 DIAG0                 |
 | N.c.                                    | 3v3 Power           |    17| 18| GPIO 24             | N.c.                                   |
 | TMC5160 device 0,1 SDI                  | GPIO 10 SPI0 MOSI   |    19| 20| Ground              | N.c.                                   |
 | TMC5160 device 0,1 SDO                  | GPIO  9 SPI0 MISO   |    21| 22| GPIO 25             | N.c.                                   |
