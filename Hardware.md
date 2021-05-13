@@ -47,26 +47,26 @@ pimoco is designed to work with a Raspberry Pi 4. Get the 8 GB model just in cas
 
 | Device connection                       | Function            |Header|Pin| Function            | Device connection                      |
 |----------------------------------------:|--------------------:|-----:|--:|---------------------|----------------------------------------|
-| TMC5160 dev 0,1,2, Osc VCC & GPS VCC_IO | 3.3v Power          |     1|  2| 5v Power            | 5v regulator circuit out, after 100 uh |
-| N.c.                                    | GPIO  2 I2C1 SDA    |     3|  4| 5v Power            | N.c.                                   |
-| N.c.                                    | GPIO  3 I2C1 SCL    |     5|  6| Ground              | TMC5160 dev 0,1,2, Osc GND & GPS GND   |
-| N.c.                                    | GPCLK0              |     7|  8| GPIO 14 UART0 TX    | GPS Rx                                 |
-| N.c.                                    | Ground              |     9| 10| GPIO 15 Uart0 RX    | GPX Tx                                 |
-| N.c.                                    | GPIO 17 SPI1 CE1    |    11| 12| GPIO 18 SPI1 CE0    |                                        |
+| TMC5160, Osc VCC & GPS VCC_IO           | 3.3v Power          |     1|  2| 5v Power            | 5v regulator circuit out, after 100 uh |
+| TMC5160 dev 2,3 SDI                     | GPIO  2 SPI3 MOSI   |     3|  4| 5v Power            | N.c.                                   |
+| TMC5160 dev 2,3 SCK                     | GPIO  3 SPI3 SCLK   |     5|  6| Ground              | TMC5160, Osc GND & GPS GND             |
+| Optional DS18B20 temp sensor            | 1-wire              |     7|  8| GPIO 14 UART0 TX    | Optional GPS Rx                        |
+| N.c.                                    | Ground              |     9| 10| GPIO 15 Uart0 RX    | Optional GPX Tx                        |
+| N.c.                                    | GPIO 17             |    11| 12| GPIO 18 SPI1 CE0    | N.c.                                   |
 | TMC5160 device 0 DIAG0                  | GPIO 27             |    13| 14| Ground              | N.c.                                   |
 | TMC5160 device 1 DIAG0                  | GPIO 22             |    15| 16| GPIO 23             | TMC5160 device 2 DIAG0                 |
-| N.c.                                    | 3v3 Power           |    17| 18| GPIO 24             | N.c.                                   |
+| N.c.                                    | 3v3 Power           |    17| 18| GPIO 24 SPI3 CE1    | Optional TMC5160 device 3 CSN          |
 | TMC5160 device 0,1 SDI                  | GPIO 10 SPI0 MOSI   |    19| 20| Ground              | N.c.                                   |
-| TMC5160 device 0,1 SDO                  | GPIO  9 SPI0 MISO   |    21| 22| GPIO 25             | N.c.                                   |
+| TMC5160 device 0,1 SDO                  | GPIO  9 SPI0 MISO   |    21| 22| GPIO 25             | Optional TMC5160 device 3 DIAG0        |
 | TMC5160 device 0,1 SCK                  | GPIO 11 SPI0 SCLK   |    23| 24| GPIO  8 SPI0 CE0    | TMC5160 device 0 CSN                   |
 | N.c.                                    | Ground              |    25| 26| GPIO  7 SPI0 CE1    | TMC5160 device 1 CSN                   |
-| N.c.                                    | GPIO  0 EEPROM SDA  |    27| 28| GPIO  1 EEPROM SCL  | N.c.                                   |
+| TMC5160 device 2 CSN                    | GPIO  0 SPI3 CE0    |    27| 28| GPIO  1 SPI3 MISO   | TMC5160 device 2,3 SDO                 |
 | N.c.                                    | GPIO  5             |    29| 30| Ground              | N.c.                                   |
-| N.c.                                    | GPIO  6             |    31| 32| GPIO 12 PWM0 4(alt0)| N.c.                                   |
-| N.c.                                    | GPIO 13 PWM1 4(alt0)|    33| 34| GPIO 16             | N.c.                                   |
-|                                         | GPIO 19 SPI1 MISO   |    35| 36| GPIO 16 SPI1 CE2    |                                        |
-| N.c.                                    | GPIO 26             |    37| 38| GPIO 20 SPI1 MOSI   |                                        |
-| N.c.                                    | Ground              |    39| 40| GPIO 21 SPI1 SCLK   |                                        | 
+| N.c.                                    | GPIO  6             |    31| 32| GPIO 12 PWM0 4(alt0)| Optional dew heater MOSFET 0           |
+| Optional dew heater MOSFET 1            | GPIO 13 PWM1 4(alt0)|    33| 34| GPIO 16             | N.c.                                   |
+| N.c.                                    | GPIO 19             |    35| 36| GPIO 16             | N.c.                                   |
+| N.c.                                    | GPIO 26             |    37| 38| GPIO 20             | N.c.                                   |
+| N.c.                                    | Ground              |    39| 40| GPIO 21             | N.c.                                   | 
 
 N.c. = Not connected
 
