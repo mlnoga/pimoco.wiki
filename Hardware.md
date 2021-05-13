@@ -43,7 +43,7 @@ I sourced the initial items from Digikey because they had availability. Since th
 pimoco is designed to work with a Raspberry Pi 4. Get the 8 GB model just in case you want to run live stacking later.
 
 
-## Wiring
+## New Wiring (candidate for addressing #32, to be validated)
 
 | Device connection                       | Function            |Header|Pin| Function            | Device connection                      |
 |----------------------------------------:|--------------------:|-----:|--:|---------------------|----------------------------------------|
