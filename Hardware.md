@@ -52,6 +52,38 @@ pimoco is designed to work with a Raspberry Pi 4. Get the 8 GB model just in cas
 | N.c.                                    | GPIO  3 I2C1 SCL    |     5|  6| Ground              | TMC5160 dev 0,1,2, Osc GND & GPS GND   |
 | N.c.                                    | GPCLK0              |     7|  8| GPIO 14 UART0 TX    | GPS Rx                                 |
 | N.c.                                    | Ground              |     9| 10| GPIO 15 Uart0 RX    | GPX Tx                                 |
+| N.c.                                    | GPIO 17 SPI1 CE1    |    11| 12| GPIO 18 SPI1 CE0    |                                        |
+| TMC5160 device 0 DIAG0                  | GPIO 27             |    13| 14| Ground              | N.c.                                   |
+| TMC5160 device 1 DIAG0                  | GPIO 22             |    15| 16| GPIO 23             |                                        |
+| N.c.                                    | 3v3 Power           |    17| 18| GPIO 24             | N.c.                                   |
+| TMC5160 device 0,1 SDI                  | GPIO 10 SPI0 MOSI   |    19| 20| Ground              | N.c.                                   |
+| TMC5160 device 0,1 SDO                  | GPIO  9 SPI0 MISO   |    21| 22| GPIO 25             | N.c.                                   |
+| TMC5160 device 0,1 SCK                  | GPIO 11 SPI0 SCLK   |    23| 24| GPIO  8 SPI0 CE0    | TMC5160 device 0 CSN                   |
+| N.c.                                    | Ground              |    25| 26| GPIO  7 SPI0 CE1    | TMC5160 device 1 CSN                   |
+| N.c.                                    | GPIO  0 EEPROM SDA  |    27| 28| GPIO  1 EEPROM SCL  | N.c.                                   |
+| N.c.                                    | GPIO  5             |    29| 30| Ground              | N.c.                                   |
+| N.c.                                    | GPIO  6             |    31| 32| GPIO 12 PWM0 4(alt0)| N.c.                                   |
+| N.c.                                    | GPIO 13 PWM1 4(alt0)|    33| 34| GPIO 16             | N.c.                                   |
+|                                         | GPIO 19 SPI1 MISO   |    35| 36| GPIO 16 SPI1 CE2    |                                        |
+| N.c.                                    | GPIO 26             |    37| 38| GPIO 20 SPI1 MOSI   |                                        |
+| N.c.                                    | Ground              |    39| 40| GPIO 21 SPI1 SCLK   |                                        | 
+
+N.c. = Not connected
+
+Connect the crystal oscillator output to TMC5160 device 0,1,2 CLK16. Nominally, the part which I ordered is a 5V device, because the TMC5160 datasheet mentions a TTL level clock. However, running it at 5V causes the TMC to malfunction. I've found it to work fine at 3.3V.  
+
+Build the 5V/3A regulator circuit as per p.1 of the [LM2576-5.0 datasheet](https://www.ti.com/lit/ds/symlink/lm2576.pdf)
+
+
+## Old Wiring (before SPI mode issue #32)
+
+| Device connection                       | Function            |Header|Pin| Function            | Device connection                      |
+|----------------------------------------:|--------------------:|-----:|--:|---------------------|----------------------------------------|
+| TMC5160 dev 0,1,2, Osc VCC & GPS VCC_IO | 3.3v Power          |     1|  2| 5v Power            | 5v regulator circuit out, after 100 uh |
+| N.c.                                    | GPIO  2 I2C1 SDA    |     3|  4| 5v Power            | N.c.                                   |
+| N.c.                                    | GPIO  3 I2C1 SCL    |     5|  6| Ground              | TMC5160 dev 0,1,2, Osc GND & GPS GND   |
+| N.c.                                    | GPCLK0              |     7|  8| GPIO 14 UART0 TX    | GPS Rx                                 |
+| N.c.                                    | Ground              |     9| 10| GPIO 15 Uart0 RX    | GPX Tx                                 |
 | TMC5160 device 1 CSN                    | GPIO 17 SPI1 CE1    |    11| 12| GPIO 18 SPI1 CE0    | TMC5160 device 0 CSN                   |
 | TMC5160 device 0 DIAG0                  | GPIO 27             |    13| 14| Ground              | N.c.                                   |
 | TMC5160 device 1 DIAG0                  | GPIO 22             |    15| 16| GPIO 23             | TMC5160 device 2 DIAG0                 |
