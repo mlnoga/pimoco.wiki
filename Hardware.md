@@ -63,7 +63,7 @@ pimoco is designed to work with a Raspberry Pi 4. Get the 8 GB model just in cas
 | TMC5160 device 2 CSN                    | GPIO  0 SPI3 CE0    |    27| 28| GPIO  1 SPI3 MISO   | TMC5160 device 2,3 SDO                 |
 | N.c.                                    | GPIO  5             |    29| 30| Ground              | N.c.                                   |
 | N.c.                                    | GPIO  6             |    31| 32| GPIO 12 PWM0 4(alt0)| Optional dew heater MOSFET 0           |
-| Optional dew heater MOSFET 1            | GPIO 13 PWM1 4(alt0)|    33| 34| GPIO 16             | N.c.                                   |
+| Optional dew heater MOSFET 1            | GPIO 13 PWM1 4(alt0)|    33| 34| Ground              | N.c.                                   |
 | N.c.                                    | GPIO 19             |    35| 36| GPIO 16             | N.c.                                   |
 | N.c.                                    | GPIO 26             |    37| 38| GPIO 20             | N.c.                                   |
 | N.c.                                    | Ground              |    39| 40| GPIO 21             | N.c.                                   | 
