@@ -43,6 +43,34 @@ I sourced the initial items from Digikey because they had availability. Since th
 pimoco is designed to work with a Raspberry Pi 4. Get the 8 GB model just in case you want to run live stacking later.
 
 
+## New Wiring
+
+| Device connection                       | Function            |Header|Pin| Function            | Device connection                      |
+|----------------------------------------:|--------------------:|-----:|--:|---------------------|----------------------------------------|
+| TMC5160, Osc VCC & GPS VCC_IO           | 3.3v Power          |     1|  2| 5v Power            | 5v regulator circuit out, after 100 uh |
+| N.c.                                    | GPIO  2 SPI3 MOSI   |     3|  4| 5v Power            | N.c.                                   |
+| N.c.                                    | GPIO  3 SPI3 SCLK   |     5|  6| Ground              | TMC5160, Osc GND & GPS GND             |
+| Optional DS18B20 temp sensor            | 1-wire              |     7|  8| GPIO 14 UART0 TX    | Optional GPS Rx                        |
+| N.c.                                    | Ground              |     9| 10| GPIO 15 Uart0 RX    | Optional GPX Tx                        |
+| N.c.                                    | GPIO 17             |    11| 12| GPIO 18             | N.c.                                   |
+| TMC5160 device 3 CSN                    | GPIO 27             |    13| 14| Ground              | N.c.                                   |
+| TMC5160 device 2 CSN                    | GPIO 22             |    15| 16| GPIO 23             | N.c.                                   |
+| N.c.                                    | 3v3 Power           |    17| 18| GPIO 24             | N.c.                                   |
+| TMC5160 device 0,1,2,3 SDI              | GPIO 10 SPI0 MOSI   |    19| 20| Ground              | N.c.                                   |
+| TMC5160 device 0,1,2,3 SDO              | GPIO  9 SPI0 MISO   |    21| 22| GPIO 25             | N.c.                                   |
+| TMC5160 device 0,1,2,3 SCK              | GPIO 11 SPI0 SCLK   |    23| 24| GPIO  8 SPI0 CE0    | TMC5160 device 0 CSN                   |
+| N.c.                                    | Ground              |    25| 26| GPIO  7 SPI0 CE1    | TMC5160 device 1 CSN                   |
+| N.c.                                    | GPIO  0             |    27| 28| GPIO  1             | N.c.                                   |
+| N.c.                                    | GPIO  5             |    29| 30| Ground              | N.c.                                   |
+| N.c.                                    | GPIO  6             |    31| 32| GPIO 12 PWM0 4(alt0)| Optional dew heater MOSFET 0           |
+| Optional dew heater MOSFET 1            | GPIO 13 PWM1 4(alt0)|    33| 34| Ground              | N.c.                                   |
+| TMC5160 device 0 DIAG0                  | GPIO 19             |    35| 36| GPIO 16             | TMC5160 device 1 DIAG0                 |
+| N.c.                                    | GPIO 26             |    37| 38| GPIO 20             | TMC5160 device 2 DIAG0                 |
+| N.c.                                    | Ground              |    39| 40| GPIO 21             | TMC5160 device 3 DIAG0                 | 
+
+N.c. = Not connected
+
+
 ## Wiring
 
 | Device connection                       | Function            |Header|Pin| Function            | Device connection                      |
@@ -68,7 +96,6 @@ pimoco is designed to work with a Raspberry Pi 4. Get the 8 GB model just in cas
 | N.c.                                    | GPIO 26             |    37| 38| GPIO 20             | N.c.                                   |
 | N.c.                                    | Ground              |    39| 40| GPIO 21             | N.c.                                   | 
 
-N.c. = Not connected
 
 Connect the crystal oscillator output to TMC5160 device 0,1,2 CLK16. Nominally, the part which I ordered is a 5V device, because the TMC5160 datasheet mentions a TTL level clock. However, running it at 5V causes the TMC to malfunction. I've found it to work fine at 3.3V.  
 
