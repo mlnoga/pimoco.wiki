@@ -48,9 +48,9 @@ pimoco is designed to work with a Raspberry Pi 4. Get the 8 GB model just in cas
 | Device connection                       | Function            |Header|Pin| Function            | Device connection                      |
 |----------------------------------------:|--------------------:|-----:|--:|---------------------|----------------------------------------|
 | TMC5160, Osc VCC & GPS VCC_IO           | 3.3v Power          |     1|  2| 5v Power            | 5v regulator circuit out, after 100 uh |
-| N.c.                                    | GPIO  2 SPI3 MOSI   |     3|  4| 5v Power            | N.c.                                   |
-| N.c.                                    | GPIO  3 SPI3 SCLK   |     5|  6| Ground              | TMC5160, Osc GND & GPS GND             |
-| Optional DS18B20 temp sensor            | 1-wire              |     7|  8| GPIO 14 UART0 TX    | Optional GPS Rx                        |
+| N.c.                                    | GPIO  2             |     3|  4| 5v Power            | N.c.                                   |
+| N.c.                                    | GPIO  3             |     5|  6| Ground              | TMC5160, Osc GND & GPS GND             |
+| Optional DS18B20 temp sensor            | GPIO  4 1-wire      |     7|  8| GPIO 14 UART0 TX    | Optional GPS Rx                        |
 | N.c.                                    | Ground              |     9| 10| GPIO 15 Uart0 RX    | Optional GPX Tx                        |
 | N.c.                                    | GPIO 17             |    11| 12| GPIO 18             | N.c.                                   |
 | TMC5160 device 3 CSN                    | GPIO 27             |    13| 14| Ground              | N.c.                                   |
