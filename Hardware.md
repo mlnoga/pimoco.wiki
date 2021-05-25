@@ -7,7 +7,7 @@ These hardware designs are licensed under [CERN Open Hardware License Version 2 
 
 ## Latest version
 
-The latest pimoco hardware is a stripboard with three Trinamic TMC5160 breakout boards, a 10 MHz crystal oscillator and a LM2576-based 5V/3A voltage regulator to feed the Raspberry Pi via GPIO pins. It is designed to fit atop a Raspberry Pi 4 with an additional riser header to clear the heatsinks below. It now uses SPI0 and 3, as the Raspberry Pi hardware for SPI1 and 2 does not support the necessary SPI mode 3. 
+The latest pimoco hardware is a stripboard with three Trinamic TMC5160 breakout boards, a 10 MHz crystal oscillator and a LM2576-based 5V/3A voltage regulator to feed the Raspberry Pi via GPIO pins. It is designed to fit atop a Raspberry Pi 4 with an additional riser header to clear the heatsinks below. It now uses SPI0 with a custom device tree overlay supporting four CS lines, as the Raspberry Pi hardware for SPI1 and 2 does not support the necessary SPI mode 3. 
 
 ![Stripboard with crystal oscillator and voltage regulator - top view](./images/stripboard_SPI0_and_3_top.jpg)
 
