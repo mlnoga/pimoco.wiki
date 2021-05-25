@@ -9,14 +9,6 @@ pimoco software is made available under [GNU General Public License v3](https://
 
 Pimoco was developed and tested on a Raspberry Pi 4 running 32-bit Raspberry Pi OS. Here's how to get started.
 
-Edit the boot configuration with `sudo nano /boot/config.txt`. Make sure SPI is enabled, SPI3 is enabled and I2C is disabled (due to pin conflicts with SPI3):
-
-```
-dtparam=spi=ff      # Deactivate standard SPI0 with client select lines 0,1
-dtparam=i2c_arm=off # Deactivate due to pin conflicts with SPI3
-dtoverlay=spi0-4cs  # Activate custom SPI0 with 4 client select lines
-```
-
 Install the Indi driver development environment and Nova library with `sudo apt-get install libindi-dev libnova-dev`.
 
 The WiringPi binaries in Raspbian currently don't support the Pi4B. To remediate this, `git clone git@github.com:WiringPi/WiringPi.git && cd WiringPi && ./build`. This will prompt for your sudo password for installing the rebuilt binaries.
@@ -26,7 +18,12 @@ The WiringPi binaries in Raspbian currently don't support the Pi4B. To remediate
 
 Clone the [pimoco repository](https://github.com/mlnoga/pimoco) with `git clone https://github.com/mlnoga/pimoco`, change into the directory with `cd pimoco` and build with `make install`. You will be prompted for a root password to install.
 
-Restart for the newly installed device tree overlay `spi0-4cs` to be loaded.
+Edit the boot configuration with `sudo nano /boot/config.txt` like this, then restart the Pi for the newly installed `spi0-4cs` to be loaded:
+
+```
+dtparam=spi=off     # Deactivate standard SPI0 with client select lines 0,1
+dtoverlay=spi0-4cs  # Activate custom SPI0 with 4 client select lines
+```
 
 Open KStars, open Ekos and add a hardware profile for your new pimoco devices. 
 
