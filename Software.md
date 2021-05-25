@@ -18,7 +18,7 @@ The WiringPi binaries in Raspbian currently don't support the Pi4B. To remediate
 
 Clone the [pimoco repository](https://github.com/mlnoga/pimoco) with `git clone https://github.com/mlnoga/pimoco`, change into the directory with `cd pimoco` and build with `make install`. You will be prompted for a root password to install.
 
-Edit the boot configuration with `sudo nano /boot/config.txt` like this, then restart the Pi for the newly installed `spi0-4cs` to be loaded:
+Besides the pimoco Indi drivers, this also installs a custom device tree overlay for SPI port 0 with 4 client select lines. Edit the boot configuration with `sudo nano /boot/config.txt` like this, then restart the Pi for the changes to take effect:
 
 ```
 dtparam=spi=off     # Deactivate standard SPI0 with client select lines 0,1
