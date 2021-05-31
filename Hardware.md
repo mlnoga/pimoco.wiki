@@ -13,37 +13,37 @@ The latest pimoco hardware is an upcoming 2-layer PCB with four Trinamic TMC5160
 
 ![PCB bottom view](./images/bottom-v0.4.png)
 
-![PCB layout view](./images/layout-v0.4.png)
-
 
 ## Schematics
 
 ![Schematics](./images/schematics-v0.4.svg)
 
-Raspberry Pi GPIO connector details:
+![PCB layout view](./images/layout-v0.4.png)
 
-| Device connection          | Function          |Header|Pin| Function         | Device connection      |
+Raspberry Pi GPIO header details:
+
+| Connected to               | Function          |Header|Pin| Function         | Connected to           |
 |---------------------------:|------------------:|-----:|--:|------------------|------------------------|
-| 3.3V our                   | 3.3v Power        |     1|  2| 5v Power         | 5V in                  |
-| BMP280 SDA                 | GPIO  2 I2C SDA   |     3|  4| 5v Power         | N.c.                   |
+| 3.3V out                   | 3.3v Power        |     1|  2| 5v Power         | 5V in                  |
+| BMP280 SDA                 | GPIO  2 I2C SDA   |     3|  4| 5v Power         | 5V in                  |
 | BMP280 SCL                 | GPIO  3 I2C SDL   |     5|  6| Ground           | Gnd                    |
 | DS18B20 temperature sensor | GPIO  4 1-wire    |     7|  8| GPIO 14 UART0 TX | GPS Rx                 |
-| N.c.                       | Ground            |     9| 10| GPIO 15 Uart0 RX | GPX Tx                 |
+| Gnd                        | Ground            |     9| 10| GPIO 15 Uart0 RX | GPX Tx                 |
 | N.c.                       | GPIO 17           |    11| 12| GPIO 18          | N.c.                   |
-| TMC5160 device 3 CSN       | GPIO 27           |    13| 14| Ground           | N.c.                   |
+| TMC5160 device 3 CSN       | GPIO 27           |    13| 14| Ground           | Gnd                    |
 | TMC5160 device 2 CSN       | GPIO 22           |    15| 16| GPIO 23          | N.c.                   |
-| N.c.                       | 3v3 Power         |    17| 18| GPIO 24          | N.c.                   |
-| TMC5160 SDI                | GPIO 10 SPI0 MOSI |    19| 20| Ground           | N.c.                   |
+| 3.3V out                   | 3v3 Power         |    17| 18| GPIO 24          | N.c.                   |
+| TMC5160 SDI                | GPIO 10 SPI0 MOSI |    19| 20| Ground           | Gnd                    |
 | TMC5160 SDO                | GPIO  9 SPI0 MISO |    21| 22| GPIO 25          | N.c.                   |
 | TMC5160 SCK                | GPIO 11 SPI0 SCLK |    23| 24| GPIO  8 SPI0 CE0 | TMC5160 device 0 CSN   |
-| N.c.                       | Ground            |    25| 26| GPIO  7 SPI0 CE1 | TMC5160 device 1 CSN   |
+| Gnd                        | Ground            |    25| 26| GPIO  7 SPI0 CE1 | TMC5160 device 1 CSN   |
 | N.c.                       | GPIO  0           |    27| 28| GPIO  1          | N.c.                   |
-| N.c.                       | GPIO  5           |    29| 30| Ground           | N.c.                   |
+| N.c.                       | GPIO  5           |    29| 30| Ground           | Gnd                    |
 | N.c.                       | GPIO  6           |    31| 32| GPIO 12 PWM0     | N.c.                   |
-| N.c.                       | GPIO 13 PWM1      |    33| 34| Ground           | N.c.                   |
+| N.c.                       | GPIO 13 PWM1      |    33| 34| Ground           | Gnd                    |
 | TMC5160 device 0 DIAG0     | GPIO 19           |    35| 36| GPIO 16          | TMC5160 device 1 DIAG0 |
 | N.c.                       | GPIO 26           |    37| 38| GPIO 20          | TMC5160 device 2 DIAG0 |
-| N.c.                       | Ground            |    39| 40| GPIO 21          | TMC5160 device 3 DIAG0 | 
+| Gnd                        | Ground            |    39| 40| GPIO 21          | TMC5160 device 3 DIAG0 | 
 
 N.c. = Not connected
 
