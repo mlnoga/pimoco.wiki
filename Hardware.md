@@ -9,16 +9,16 @@ These hardware designs are licensed under [CERN Open Hardware License Version 2 
 
 The latest pimoco hardware is an upcoming 2-layer PCB with four Trinamic TMC5160 motor drivers, a GPS, an air pressure and a temperature sensor. It is designed to fit atop a Raspberry Pi 4 with a riser header to clear the heatsinks below. It now uses SPI0 with a custom device tree overlay supporting four CS lines, as the Raspberry Pi hardware for SPI1 and 2 does not support the necessary SPI mode 3. 
 
-![PCB top view](./images/top-v0.4.jpg)
+![PCB top view](./images/top-v0.4.png)
 
-![PCB bottom view](./images/bottom-v0.4.jpg)
+![PCB bottom view](./images/bottom-v0.4.png)
 
-![PCB layout view](./images/layout-v0.4.jpg)
+![PCB layout view](./images/layout-v0.4.png)
 
 
 ## Schematics
 
-![Schematics](./images/schematics-v0.4.jpg)
+![Schematics](./images/schematics-v0.4.svg)
 
 Raspberry Pi GPIO connector details:
 
