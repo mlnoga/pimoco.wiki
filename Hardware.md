@@ -7,11 +7,46 @@ These hardware designs are licensed under [CERN Open Hardware License Version 2 
 
 ## Latest version
 
-The latest pimoco hardware is a stripboard with three Trinamic TMC5160 breakout boards, a 10 MHz crystal oscillator and a LM2576-based 5V/3A voltage regulator to feed the Raspberry Pi via GPIO pins. It is designed to fit atop a Raspberry Pi 4 with an additional riser header to clear the heatsinks below. It now uses SPI0 with a custom device tree overlay supporting four CS lines, as the Raspberry Pi hardware for SPI1 and 2 does not support the necessary SPI mode 3. 
+The latest pimoco hardware is an upcoming 2-layer PCB with four Trinamic TMC5160 motor drivers, a GPS, an air pressure and a temperature sensor. It is designed to fit atop a Raspberry Pi 4 with a riser header to clear the heatsinks below. It now uses SPI0 with a custom device tree overlay supporting four CS lines, as the Raspberry Pi hardware for SPI1 and 2 does not support the necessary SPI mode 3. 
 
-![Stripboard with crystal oscillator and voltage regulator - top view](./images/stripboard_SPI0_and_3_top.jpg)
+![PCB top view](./images/top-v0.4.jpg)
 
-![Stripboard with crystal oscillator and voltage regulator - bottom view](./images/stripboard_SPI0_and_3_bottom.jpg)
+![PCB bottom view](./images/bottom-v0.4.jpg)
+
+![PCB layout view](./images/layout-v0.4.jpg)
+
+
+## Schematics
+
+![Schematics](./images/schematics-v0.4.jpg)
+
+Raspberry Pi GPIO connector details:
+
+| Device connection          | Function          |Header|Pin| Function         | Device connection      |
+|---------------------------:|------------------:|-----:|--:|------------------|------------------------|
+| 3.3V our                   | 3.3v Power        |     1|  2| 5v Power         | 5V in                  |
+| BMP280 SDA                 | GPIO  2 I2C SDA   |     3|  4| 5v Power         | N.c.                   |
+| BMP280 SCL                 | GPIO  3 I2C SDL   |     5|  6| Ground           | Gnd                    |
+| DS18B20 temperature sensor | GPIO  4 1-wire    |     7|  8| GPIO 14 UART0 TX | GPS Rx                 |
+| N.c.                       | Ground            |     9| 10| GPIO 15 Uart0 RX | GPX Tx                 |
+| N.c.                       | GPIO 17           |    11| 12| GPIO 18          | N.c.                   |
+| TMC5160 device 3 CSN       | GPIO 27           |    13| 14| Ground           | N.c.                   |
+| TMC5160 device 2 CSN       | GPIO 22           |    15| 16| GPIO 23          | N.c.                   |
+| N.c.                       | 3v3 Power         |    17| 18| GPIO 24          | N.c.                   |
+| TMC5160 SDI                | GPIO 10 SPI0 MOSI |    19| 20| Ground           | N.c.                   |
+| TMC5160 SDO                | GPIO  9 SPI0 MISO |    21| 22| GPIO 25          | N.c.                   |
+| TMC5160 SCK                | GPIO 11 SPI0 SCLK |    23| 24| GPIO  8 SPI0 CE0 | TMC5160 device 0 CSN   |
+| N.c.                       | Ground            |    25| 26| GPIO  7 SPI0 CE1 | TMC5160 device 1 CSN   |
+| N.c.                       | GPIO  0           |    27| 28| GPIO  1          | N.c.                   |
+| N.c.                       | GPIO  5           |    29| 30| Ground           | N.c.                   |
+| N.c.                       | GPIO  6           |    31| 32| GPIO 12 PWM0     | N.c.                   |
+| N.c.                       | GPIO 13 PWM1      |    33| 34| Ground           | N.c.                   |
+| TMC5160 device 0 DIAG0     | GPIO 19           |    35| 36| GPIO 16          | TMC5160 device 1 DIAG0 |
+| N.c.                       | GPIO 26           |    37| 38| GPIO 20          | TMC5160 device 2 DIAG0 |
+| N.c.                       | Ground            |    39| 40| GPIO 21          | TMC5160 device 3 DIAG0 | 
+
+N.c. = Not connected
+
 
 
 ## Bill of materials
@@ -43,38 +78,6 @@ I sourced the initial items from Digikey because they had availability. Since th
 pimoco is designed to work with a Raspberry Pi 4. Get the 8 GB model just in case you want to run live stacking later.
 
 
-## Wiring
-
-| Device connection                       | Function            |Header|Pin| Function            | Device connection                      |
-|----------------------------------------:|--------------------:|-----:|--:|---------------------|----------------------------------------|
-| TMC5160, Osc VCC & GPS VCC_IO           | 3.3v Power          |     1|  2| 5v Power            | 5v regulator circuit out, after 100 uh |
-| N.c.                                    | GPIO  2             |     3|  4| 5v Power            | N.c.                                   |
-| N.c.                                    | GPIO  3             |     5|  6| Ground              | TMC5160, Osc GND & GPS GND             |
-| Optional DS18B20 temp sensor            | GPIO  4 1-wire      |     7|  8| GPIO 14 UART0 TX    | Optional GPS Rx                        |
-| N.c.                                    | Ground              |     9| 10| GPIO 15 Uart0 RX    | Optional GPX Tx                        |
-| N.c.                                    | GPIO 17             |    11| 12| GPIO 18             | N.c.                                   |
-| TMC5160 device 3 CSN                    | GPIO 27             |    13| 14| Ground              | N.c.                                   |
-| TMC5160 device 2 CSN                    | GPIO 22             |    15| 16| GPIO 23             | N.c.                                   |
-| N.c.                                    | 3v3 Power           |    17| 18| GPIO 24             | N.c.                                   |
-| TMC5160 device 0,1,2,3 SDI              | GPIO 10 SPI0 MOSI   |    19| 20| Ground              | N.c.                                   |
-| TMC5160 device 0,1,2,3 SDO              | GPIO  9 SPI0 MISO   |    21| 22| GPIO 25             | N.c.                                   |
-| TMC5160 device 0,1,2,3 SCK              | GPIO 11 SPI0 SCLK   |    23| 24| GPIO  8 SPI0 CE0    | TMC5160 device 0 CSN                   |
-| N.c.                                    | Ground              |    25| 26| GPIO  7 SPI0 CE1    | TMC5160 device 1 CSN                   |
-| N.c.                                    | GPIO  0             |    27| 28| GPIO  1             | N.c.                                   |
-| N.c.                                    | GPIO  5             |    29| 30| Ground              | N.c.                                   |
-| N.c.                                    | GPIO  6             |    31| 32| GPIO 12 PWM0 4(alt0)| Optional dew heater MOSFET 0           |
-| Optional dew heater MOSFET 1            | GPIO 13 PWM1 4(alt0)|    33| 34| Ground              | N.c.                                   |
-| TMC5160 device 0 DIAG0                  | GPIO 19             |    35| 36| GPIO 16             | TMC5160 device 1 DIAG0                 |
-| N.c.                                    | GPIO 26             |    37| 38| GPIO 20             | TMC5160 device 2 DIAG0                 |
-| N.c.                                    | Ground              |    39| 40| GPIO 21             | TMC5160 device 3 DIAG0                 | 
-
-N.c. = Not connected
-
-Connect the crystal oscillator output to TMC5160 device 0,1,2 CLK16. Nominally, the part which I ordered is a 5V device, because the TMC5160 datasheet mentions a TTL level clock. However, running it at 5V causes the TMC to malfunction. I've found it to work fine at 3.3V.  
-
-Build the 5V/3A regulator circuit as per p.1 of the [LM2576-5.0 datasheet](https://www.ti.com/lit/ds/symlink/lm2576.pdf)
-
-
 ## Datasheets
 
 * [Trinamic TMC5160 stepper controller](https://www.trinamic.com/fileadmin/assets/Products/ICs_Documents/TMC5160A_Datasheet_Rev1.14.pdf)
@@ -88,19 +91,26 @@ Build the 5V/3A regulator circuit as per p.1 of the [LM2576-5.0 datasheet](https
 
 ## Evolution
 
-Stripboard with crystal oscillator and voltage regulator, still using SPI1
+Latest stripboard: 
+
+![Stripboard latest - top view](./images/stripboard_SPI0_and_3_top.jpg)
+
+![Stripboard latest - bottom view](./images/stripboard_SPI0_and_3_bottom.jpg)
+
+
+Stripboard with crystal oscillator and voltage regulator, still using SPI1:
 
 ![Stripboard with crystal oscillator and voltage regulator - top view](./images/stripboard-osc-regulator-top.jpg)
 
 ![Stripboard with crystal oscillator and voltage regulator - bottom view](./images/stripboard-osc-regulator-bottom.jpg)
 
 
-First stripboard, still using Raspberry Pi GPCLK0 for stepper controller clock
+First stripboard, still using Raspberry Pi GPCLK0 for stepper controller clock:
 
 ![First stripboard](./images/first-stripboard.jpg)
 
 
-First breadboard
+First breadboard:
 
 ![First breadboard](./images/first-breadboard.jpg)
 
