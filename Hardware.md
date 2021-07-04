@@ -7,11 +7,11 @@ These hardware designs are licensed under [CERN Open Hardware License Version 2 
 
 ## Latest version
 
-The latest pimoco hardware is an upcoming 2-layer PCB with four Trinamic TMC5160 motor drivers, a GPS, an air pressure and a temperature sensor. It is designed to fit atop a Raspberry Pi 4 with a riser header to clear the heatsinks below. It now uses SPI0 with a custom device tree overlay supporting four CS lines, as the Raspberry Pi hardware for SPI1 and 2 does not support the necessary SPI mode 3. 
+The latest pimoco hardware is a 2-layer PCB with four Trinamic TMC5160 motor drivers, a GPS, an air pressure and a temperature sensor. It is designed to fit atop a Raspberry Pi 4 with a riser header to clear the heatsinks below. It now uses SPI0 with a custom device tree overlay supporting four CS lines, as the Raspberry Pi hardware for SPI1 and 2 does not support the necessary SPI mode 3. 
 
-![PCB top view](./images/top-v0.4.png)
+![PCB assembled](./images/pcb_assembled.jpg)
 
-![PCB bottom view](./images/bottom-v0.4.png)
+![PCB](./images/pcb.jpg)
 
 
 ## Schematics
@@ -91,14 +91,20 @@ pimoco is designed to work with a Raspberry Pi 4. Get the 8 GB model just in cas
 
 ## Evolution
 
-Latest stripboard: 
+PCB design v0.4:
+
+![PCB top view](./images/top-v0.4.png)
+
+![PCB bottom view](./images/bottom-v0.4.png)
+
+Third stripboard: 
 
 ![Stripboard latest - top view](./images/stripboard_SPI0_and_3_top.jpg)
 
 ![Stripboard latest - bottom view](./images/stripboard_SPI0_and_3_bottom.jpg)
 
 
-Stripboard with crystal oscillator and voltage regulator, still using SPI1:
+Second stripboard with crystal oscillator and voltage regulator, still using SPI1:
 
 ![Stripboard with crystal oscillator and voltage regulator - top view](./images/stripboard-osc-regulator-top.jpg)
 

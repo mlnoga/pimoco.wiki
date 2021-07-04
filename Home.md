@@ -2,7 +2,7 @@
 
 Telescope mount and focuser control with a Raspberry Pi 
 
-![Stripboard with crystal oscillator and voltage regulator - top view](./images/stripboard_SPI0_and_3_top.jpg)
+![Stripboard with crystal oscillator and voltage regulator - top view](./images/pcb_assembled.jpg)
 
 
 ## Motivation
